@@ -1,11 +1,9 @@
 import React, { useEffect, useState } from "react";
 import Nav from "../components/Nav";
 import RateLimited from "../components/RateLimited";
-import axios from "axios";
 import NoteCard from "../components/NoteCard";
 import NotesNotFound from "../components/NotesNotFound";
-
-const ApiUrl = "http://localhost:1997/api/";
+import api from '../lib/axios.js'
 
 const HomePage = () => {
   const [isRateLimited, setIsRateLimited] = useState(false);
@@ -15,7 +13,7 @@ const HomePage = () => {
   useEffect(() => {
     const fetchNotes = async () => {
       try {
-        const res = await axios.get("http://localhost:1997/api/");
+        const res = await api.get("/");
         setNotes(res.data.notes);
         setIsRateLimited(false);
       } catch (error) {
