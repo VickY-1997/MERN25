@@ -36,7 +36,7 @@ const NoteDetailsPage = () => {
     if (!window.confirm("Are you sure you want to delete this note?")) return;
 
     try {
-      await axios.delete(`http://localhost:1997/api/${id}`);
+      await api.delete(`/${id}`);
       toast.success("Deleted successfully");
       navigate("/");
     } catch (error) {
@@ -53,7 +53,7 @@ const NoteDetailsPage = () => {
 
     setSave(true);
     try {
-      await axios.put(`http://localhost:1997/api/${id}`, note);
+      await axios.put(`/${id}`, note);
       toast.success("Successfully updated");
       navigate("/");
     } catch (error) {
